@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RunaTech | Escuela de Robótica y Programación (8 a 13 años)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Fredoka para toques amigables -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        runaDark: '#0A2540',
+                        runaNavy: '#003366',
+                        runaBlue: '#0077CC',
+                        runaLightBlue: '#EBF5FF',
+                        runaOrange: '#FF6B00',
+                        runaYellow: '#FFC107',
+                    },
+                    animation: {
+                        'float': 'float 4s ease-in-out infinite',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Patrón sutil de circuitos tecnológicos */
+        .tech-pattern {
+            background-color: #0A2540;
+            background-image: radial-gradient(#0077CC 1px, transparent 1px), radial-gradient(#0077CC 1px, #0A2540 1px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+    </style>
+</head>
+<body class="bg-white text-slate-800 antialiased selection:bg-runaOrange selection:text-white">
+
+    <!-- ================= NAVBAR ================= -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo RUNATECH exacto a la marca -->
+                <a href="#" class="flex items-center space-x-2 group">
+                    <div class="w-10 h-10 rounded-xl bg-runaDark flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-robot text-runaYellow text-xl"></i>
+                    </div>
+                    <span class="text-2xl sm:text-3xl font-black tracking-tight select-none">
+                        <span class="text-runaBlue">RUNA</span><span class="text-runaOrange">TE</span><span class="text-runaYellow">CH</span>
+                    </span>
+                </a>
+
+                <!-- Enlaces de navegación (Escritorio) -->
+                <nav class="hidden md:flex items-center space-x-8 font-semibold text-sm text-slate-600">
+                    <a href="#beneficios" class="hover:text-runaBlue transition-colors">¿Qué aprenderán?</a>
+                    <a href="#ruta" class="hover:text-runaBlue transition-colors">Ruta de Aprendizaje</a>
+                    <a href="#faq" class="hover:text-runaBlue transition-colors">Preguntas Frecuentes</a>
+                    <a href="#reservar" class="hover:text-runaBlue transition-colors">Reservar Cupo</a>
+                </nav>
+
+                <!-- Botón WhatsApp Header -->
+                <div class="flex items-center">
+                    <a href="https://wa.me/573104529921?text=Hola%20RunaTech,%20quisiera%20m%C3%A1s%20informaci%C3%B3n%20sobre%20el%20curso%20de%20rob%C3%B3tica%20para%20mi%20hijo/a" 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm px-4 py-2.5 sm:px-5 sm:py-3 rounded-full shadow-lg shadow-emerald-600/20 transition-all hover:-translate-y-0.5">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span class="hidden sm:inline">WhatsApp:</span>
+                        <span>310 452 9921</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= HERO SECTION ================= -->
+    <section class="relative overflow-hidden bg-gradient-to-br from-runaDark via-runaNavy to-[#051829] text-white pt-12 pb-20 lg:pt-20 lg:pb-28">
+        <!-- Decoración luminosa de fondo -->
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-runaBlue/20 blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-runaOrange/20 blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Columna Izquierda: Textos y CTA -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <!-- Etiqueta superior -->
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 text-runaYellow font-bold text-xs sm:text-sm mb-6 backdrop-blur-sm">
+                        <i class="fa-solid fa-microchip"></i>
+                        <span>Curso de Robótica y Programación • Niños y Jóvenes (8 a 13 años)</span>
+                    </div>
+
+                    <!-- Título Principal -->
+                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.1] mb-6">
+                        ¡QUE TUS HIJOS NO SOLO USEN LA TECNOLOGÍA, 
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-runaOrange to-runaYellow">QUE LA CREEN!</span>
+                    </h1>
+
+                    <!-- Subtítulo persuasivo -->
+                    <p class="text-base sm:text-xl text-blue-100 leading-relaxed mb-8 max-w-2xl mx-auto lg:mx-0">
+                        Transformamos su curiosidad natural en habilidades reales de <strong class="text-white">ingeniería, lógica y trabajo en equipo</strong>. Lejos del uso pasivo de pantallas, aquí diseñan, arman y programan sus propios robots desde cero.
+                    </p>
+
+                    <!-- Botones CTA y Aviso Cupos -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="https://wa.me/573104529921?text=Hola%20RunaTech,%20quisiera%20m%C3%A1s%20informaci%C3%B3n%20sobre%20el%20curso%20de%20rob%C3%B3tica%20para%20mi%20hijo/a" 
+                           target="_blank" 
+                           rel="noopener noreferrer"
+                           class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-runaOrange hover:bg-orange-500 text-white font-extrabold text-base sm:text-lg px-8 py-4 rounded-2xl shadow-xl shadow-runaOrange/30 transition-all hover:scale-[1.02]">
+                            <i class="fa-brands fa-whatsapp text-2xl"></i>
+                            <span>¡Reserva su cupo hoy por WhatsApp!</span>
+                        </a>
+
+                        <div class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-runaYellow/15 border border-runaYellow/40 text-runaYellow font-bold text-sm">
+                            <span class="w-2.5 h-2.5 rounded-full bg-runaYellow animate-ping"></span>
+                            <span>¡Cupos limitados!</span>
+                        </div>
+                    </div>
+
+                    <!-- Micro-confianza -->
+                    <div class="mt-8 pt-6 border-t border-white/10 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-xs sm:text-sm text-blue-200 font-medium">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-circle-check text-runaYellow"></i>
+                            <span>100% Práctico en vivo</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-circle-check text-runaYellow"></i>
+                            <span>Incluimos los kits en clase</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-circle-check text-runaYellow"></i>
+                            <span>Sin experiencia previa</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Tarjeta Visual Interactiva de Robótica -->
+                <div class="lg:col-span-5">
+                    <div class="relative mx-auto max-w-md">
+                        <!-- Elementos flotantes decorativos -->
+                        <div class="hidden sm:flex absolute -top-6 -left-6 w-14 h-14 rounded-2xl bg-runaOrange text-white items-center justify-center shadow-lg animate-float z-20">
+                            <i class="fa-solid fa-rocket text-2xl"></i>
+                        </div>
+                        <div class="hidden sm:flex absolute -bottom-5 -right-5 w-14 h-14 rounded-2xl bg-runaYellow text-runaDark items-center justify-center shadow-lg animate-float z-20" style="animation-delay: 1.5s;">
+                            <i class="fa-solid fa-gear fa-spin text-2xl" style="animation-duration: 8s;"></i>
+                        </div>
+
+                        <!-- Tarjeta principal simulando interfaz de creación de robot -->
+                        <div class="glass-card rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
+                            <div class="flex items-center justify-between mb-6">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-3 h-3 rounded-full bg-red-400"></span>
+                                    <span class="w-3 h-3 rounded-full bg-yellow-400"></span>
+                                    <span class="w-3 h-3 rounded-full bg-green-400"></span>
+                                </div>
+                                <span class="text-xs font-mono text-blue-200 bg-white/10 px-3 py-1 rounded-full">¡Aquí los niños crean!</span>
+                            </div>
+
+                            <!-- Escena visual SVG de Robot & Bloques -->
+                            <div class="bg-gradient-to-b from-runaBlue/30 to-runaDark/60 rounded-2xl p-6 mb-6 border border-white/10 text-center">
+                                <div class="w-24 h-24 mx-auto mb-4 rounded-2xl bg-gradient-to-tr from-runaBlue to-cyan-400 flex items-center justify-center shadow-lg shadow-runaBlue/40">
+                                    <i class="fa-solid fa-robot text-5xl text-white"></i>
+                                </div>
+                                <h3 class="text-lg font-extrabold text-white mb-1">Laboratorio Creativo</h3>
+                                <p class="text-xs text-blue-200">Sensores • Motores • Lógica • Competencia</p>
+                            </div>
+
+                            <!-- Bloques de programación interactivos -->
+                            <div class="space-y-2.5 font-mono text-xs">
+                                <div class="bg-runaBlue/80 border border-blue-400/30 rounded-xl px-4 py-2.5 flex items-center justify-between text-white">
+                                    <span><i class="fa-solid fa-play mr-2 text-runaYellow"></i>Cuando inicie el reto</span>
+                                    <span class="text-[10px] bg-white/20 px-2 py-0.5 rounded">Evento</span>
+                                </div>
+                                <div class="bg-runaOrange/90 border border-orange-300/30 rounded-xl px-4 py-2.5 flex items-center justify-between text-white ml-4">
+                                    <span><i class="fa-solid fa-wave-square mr-2"></i>Activar sensores y motores</span>
+                                    <span class="text-[10px] bg-white/20 px-2 py-0.5 rounded">Acción</span>
+                                </div>
+                                <div class="bg-emerald-600/90 border border-emerald-300/30 rounded-xl px-4 py-2.5 flex items-center justify-between text-white ml-4">
+                                    <span><i class="fa-solid fa-trophy mr-2 text-runaYellow"></i>¡Superar el desafío en equipo!</span>
+                                    <span class="text-[10px] bg-white/20 px-2 py-0.5 rounded">Meta</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 4 PILARES CLAVE ================= -->
+    <section id="beneficios" class="py-20 bg-runaLightBlue/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-runaOrange font-extrabold text-xs sm:text-sm uppercase tracking-wider">Metodología RunaTech</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-runaDark mt-2 mb-4">
+                    ¿Qué aprenderán y lograrán tus hijos?
+                </h2>
+                <p class="text-slate-600 text-base sm:text-lg">
+                    Un programa diseñado para potenciar su mente, desarrollar habilidades del siglo XXI y vivir experiencias inolvidables.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Pilar 1 -->
+                <div class="bg-white rounded-3xl p-7 shadow-md hover:shadow-xl transition-all border border-slate-100 flex flex-col">
+                    <div class="w-14 h-14 rounded-2xl bg-runaOrange/10 text-runaOrange flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-screwdriver-wrench"></i>
+                    </div>
+                    <h3 class="text-xl font-extrabold text-runaDark mb-3">Construcción y Programación</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed flex-grow">
+                        Diseño de mecanismos reales, uso de sensores, motores y lógica de programación desde cero, sin necesidad de experiencia previa.
+                    </p>
+                </div>
+
+                <!-- Pilar 2 -->
+                <div class="bg-white rounded-3xl p-7 shadow-md hover:shadow-xl transition-all border border-slate-100 flex flex-col">
+                    <div class="w-14 h-14 rounded-2xl bg-runaBlue/10 text-runaBlue flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                    <h3 class="text-xl font-extrabold text-runaDark mb-3">Participación en Competencias</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed flex-grow">
+                        Preparación estratégica y entrenamiento práctico para representar a RunaTech en torneos y retos reales de robótica.
+                    </p>
+                </div>
+
+                <!-- Pilar 3 -->
+                <div class="bg-white rounded-3xl p-7 shadow-md hover:shadow-xl transition-all border border-slate-100 flex flex-col">
+                    <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-users-gear"></i>
+                    </div>
+                    <h3 class="text-xl font-extrabold text-runaDark mb-3">Pensamiento Lógico y Trabajo en Equipo</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed flex-grow">
+                        Metodología colaborativa por parejas con roles de constructor y programador que fomenta el liderazgo y la resolución de problemas.
+                    </p>
+                </div>
+
+                <!-- Pilar 4 -->
+                <div class="bg-white rounded-3xl p-7 shadow-md hover:shadow-xl transition-all border border-slate-100 flex flex-col">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <h3 class="text-xl font-extrabold text-runaDark mb-3">Ceremonia de Graduación y Certificado</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed flex-grow">
+                        Cierre del programa con gran exhibición de proyectos frente a los padres de familia y entrega de diploma oficial.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= RUTA DE APRENDIZAJE ================= -->
+    <section id="ruta" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-runaBlue font-extrabold text-xs sm:text-sm uppercase tracking-wider">Paso a paso</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-runaDark mt-2 mb-4">
+                    Ruta de Aprendizaje RunaTech
+                </h2>
+                <p class="text-slate-600 text-base sm:text-lg">
+                    Acompañamos la evolución de tu hijo etapa por etapa hasta que domine la creación de sus propios prototipos.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Fase 1 -->
+                <div class="relative bg-slate-50 rounded-3xl p-6 border-2 border-slate-100 hover:border-runaBlue transition-colors">
+                    <div class="inline-block px-3.5 py-1 rounded-full bg-runaBlue text-white font-bold text-xs mb-4">
+                        FASE 1
+                    </div>
+                    <h3 class="text-lg font-extrabold text-runaDark mb-2">Fundamentos y Mecánica</h3>
+                    <p class="text-slate-600 text-sm mb-4">
+                        Conocimiento de piezas, estructuras, engranajes, motores y ensamblaje guiado.
+                    </p>
+                    <div class="pt-3 border-t border-slate-200 text-xs font-bold text-runaBlue flex items-center gap-2">
+                        <i class="fa-solid fa-flag-checkered"></i>
+                        <span>Logro: Primer robot funcional</span>
+                    </div>
+                </div>
+
+                <!-- Fase 2 -->
+                <div class="relative bg-slate-50 rounded-3xl p-6 border-2 border-slate-100 hover:border-runaOrange transition-colors">
+                    <div class="inline-block px-3.5 py-1 rounded-full bg-runaOrange text-white font-bold text-xs mb-4">
+                        FASE 2
+                    </div>
+                    <h3 class="text-lg font-extrabold text-runaDark mb-2">Lógica y Programación</h3>
+                    <p class="text-slate-600 text-sm mb-4">
+                        Uso de sensores, algoritmos, toma de decisiones y programación por bloques.
+                    </p>
+                    <div class="pt-3 border-t border-slate-200 text-xs font-bold text-runaOrange flex items-center gap-2">
+                        <i class="fa-solid fa-flag-checkered"></i>
+                        <span>Logro: Retos de precisión</span>
+                    </div>
+                </div>
+
+                <!-- Fase 3 -->
+                <div class="relative bg-slate-50 rounded-3xl p-6 border-2 border-slate-100 hover:border-amber-500 transition-colors">
+                    <div class="inline-block px-3.5 py-1 rounded-full bg-amber-500 text-white font-bold text-xs mb-4">
+                        FASE 3
+                    </div>
+                    <h3 class="text-lg font-extrabold text-runaDark mb-2">Diseño Estratégico y Competencia</h3>
+                    <p class="text-slate-600 text-sm mb-4">
+                        Optimización de fuerza y velocidad, trabajo en equipo y preparación para torneos.
+                    </p>
+                    <div class="pt-3 border-t border-slate-200 text-xs font-bold text-amber-600 flex items-center gap-2">
+                        <i class="fa-solid fa-flag-checkered"></i>
+                        <span>Logro: Prototipos de torneo</span>
+                    </div>
+                </div>
+
+                <!-- Fase 4 -->
+                <div class="relative bg-runaDark text-white rounded-3xl p-6 border-2 border-runaDark shadow-lg">
+                    <div class="inline-block px-3.5 py-1 rounded-full bg-runaYellow text-runaDark font-extrabold text-xs mb-4">
+                        FASE 4
+                    </div>
+                    <h3 class="text-lg font-extrabold text-white mb-2">Gran Exhibición y Graduación</h3>
+                    <p class="text-blue-200 text-sm mb-4">
+                        Demostración en vivo frente a los padres de familia y ceremonia oficial de cierre.
+                    </p>
+                    <div class="pt-3 border-t border-white/15 text-xs font-bold text-runaYellow flex items-center gap-2">
+                        <i class="fa-solid fa-award"></i>
+                        <span>Logro: Certificación oficial</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= PREGUNTAS FRECUENTES (FAQ) ================= -->
+    <section id="faq" class="py-20 bg-runaLightBlue/50">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="text-runaOrange font-extrabold text-xs sm:text-sm uppercase tracking-wider">Resolvemos tus dudas</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-runaDark mt-2">
+                    Preguntas Frecuentes de los Padres
+                </h2>
+            </div>
+
+            <div class="space-y-4" id="faq-container">
+                <!-- Pregunta 1 -->
+                <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+                    <button type="button" class="faq-btn w-full px-6 py-5 text-left flex justify-between items-center gap-4 font-bold text-runaDark hover:text-runaBlue transition-colors" aria-expanded="true">
+                        <span>¿Mi hijo/a necesita tener conocimientos previos?</span>
+                        <i class="fa-solid fa-chevron-down text-runaOrange transition-transform duration-300 rotate-180"></i>
+                    </button>
+                    <div class="faq-content px-6 pb-5 text-slate-600 text-sm sm:text-base leading-relaxed">
+                        <strong>No, empezamos completamente desde cero.</strong> Nuestra metodología está diseñada para guiar paso a paso tanto a niños que nunca han tocado un kit de robótica como a aquellos que ya sienten curiosidad por la tecnología.
+                    </div>
+                </div>
+
+                <!-- Pregunta 2 -->
+                <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+                    <button type="button" class="faq-btn w-full px-6 py-5 text-left flex justify-between items-center gap-4 font-bold text-runaDark hover:text-runaBlue transition-colors" aria-expanded="false">
+                        <span>¿Debo comprar el kit de robótica?</span>
+                        <i class="fa-solid fa-chevron-down text-runaOrange transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-5 text-slate-600 text-sm sm:text-base leading-relaxed">
+                        <strong>No es necesario comprar ningún kit.</strong> Nosotros proveemos todos los kits de robótica, sensores, motores y herramientas de trabajo durante las sesiones para que tu hijo aprenda y construya sin gastos extras en equipos.
+                    </div>
+                </div>
+
+                <!-- Pregunta 3 -->
+                <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+                    <button type="button" class="faq-btn w-full px-6 py-5 text-left flex justify-between items-center gap-4 font-bold text-runaDark hover:text-runaBlue transition-colors" aria-expanded="false">
+                        <span>¿Para qué edades está diseñado el curso?</span>
+                        <i class="fa-solid fa-chevron-down text-runaOrange transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-5 text-slate-600 text-sm sm:text-base leading-relaxed">
+                        El programa está dirigido a <strong>niños y jóvenes de 8 a 13 años</strong>. Los organizamos según su edad y ritmo de aprendizaje para garantizar atención personalizada y retos adecuados a su nivel.
+                    </div>
+                </div>
+
+                <!-- Pregunta 4 -->
+                <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+                    <button type="button" class="faq-btn w-full px-6 py-5 text-left flex justify-between items-center gap-4 font-bold text-runaDark hover:text-runaBlue transition-colors" aria-expanded="false">
+                        <span>¿Cómo solicito información sobre grupos, inversión e inscripción?</span>
+                        <i class="fa-solid fa-chevron-down text-runaOrange transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-5 text-slate-600 text-sm sm:text-base leading-relaxed">
+                        <p class="mb-4">Atendemos directamente a cada padre de familia por WhatsApp para brindarte los detalles de inscripción y asegurar el cupo de tu hijo/a.</p>
+                        <a href="https://wa.me/573104529921?text=Hola%20RunaTech,%20quisiera%20informaci%C3%B3n%20sobre%20grupos%20e%20inscripci%C3%B3n%20para%20el%20curso%20de%20rob%C3%B3tica" 
+                           target="_blank" 
+                           rel="noopener noreferrer"
+                           class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm px-5 py-2.5 rounded-xl transition-colors">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>Hablar por WhatsApp (310 452 9921)</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FORMULARIO RÁPIDO DE PRE-INSCRIPCIÓN ================= -->
+    <section id="reservar" class="py-20 bg-white">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-gradient-to-br from-runaDark to-runaNavy rounded-3xl p-8 sm:p-12 shadow-2xl text-white relative overflow-hidden">
+                <div class="absolute -right-16 -bottom-16 w-64 h-64 bg-runaOrange/20 rounded-full blur-2xl pointer-events-none"></div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
+                    <div class="lg:col-span-6">
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-runaYellow text-runaDark font-extrabold text-xs mb-4">
+                            ¡CUPOS LIMITADOS!
+                        </span>
+                        <h2 class="text-3xl sm:text-4xl font-black mb-4">
+                            Reserva el cupo de tu hijo hoy mismo
+                        </h2>
+                        <p class="text-blue-100 text-base mb-6 leading-relaxed">
+                            Completa estos datos rápidos y te enviaremos directamente a nuestro <strong>WhatsApp oficial (310 452 9921)</strong> con tu solicitud lista para brindarte atención personalizada.
+                        </p>
+                        <div class="flex items-center gap-3 text-sm text-runaYellow font-semibold">
+                            <i class="fa-solid fa-shield-halved text-xl"></i>
+                            <span>Atención directa a padres de familia • Respuesta rápida</span>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-6">
+                        <form id="whatsappForm" class="bg-white text-slate-800 rounded-2xl p-6 sm:p-8 shadow-xl space-y-4">
+                            <div>
+                                <label for="parentName" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                                    Nombre del Padre o Madre *
+                                </label>
+                                <input type="text" id="parentName" required placeholder="Ej. Carlos Martínez" 
+                                       class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-runaBlue focus:ring-2 focus:ring-runaBlue/20 outline-none text-sm transition-all">
+                            </div>
+
+                            <div>
+                                <label for="childName" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                                    Nombre del Niño o Joven *
+                                </label>
+                                <input type="text" id="childName" required placeholder="Ej. Sofía Martínez" 
+                                       class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-runaBlue focus:ring-2 focus:ring-runaBlue/20 outline-none text-sm transition-all">
+                            </div>
+
+                            <div>
+                                <label for="childAge" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                                    Edad del Niño/a (8 a 13 años) *
+                                </label>
+                                <select id="childAge" required 
+                                        class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-runaBlue focus:ring-2 focus:ring-runaBlue/20 outline-none text-sm bg-white transition-all">
+                                    <option value="" disabled selected>Selecciona la edad...</option>
+                                    <option value="8 años">8 años</option>
+                                    <option value="9 años">9 años</option>
+                                    <option value="10 años">10 años</option>
+                                    <option value="11 años">11 años</option>
+                                    <option value="12 años">12 años</option>
+                                    <option value="13 años">13 años</option>
+                                </select>
+                            </div>
+
+                            <button type="submit" 
+                                    class="w-full bg-runaOrange hover:bg-orange-600 text-white font-extrabold py-4 px-6 rounded-xl shadow-lg shadow-runaOrange/30 flex items-center justify-center gap-2.5 text-base transition-all hover:-translate-y-0.5 cursor-pointer">
+                                <i class="fa-brands fa-whatsapp text-xl"></i>
+                                <span>Enviar solicitud por WhatsApp</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="bg-runaDark text-white py-12 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <!-- Logo -->
+                <div class="text-center md:text-left">
+                    <div class="text-3xl font-black tracking-tight mb-1">
+                        <span class="text-runaBlue">RUNA</span><span class="text-runaOrange">TE</span><span class="text-runaYellow">CH</span>
+                    </div>
+                    <p class="text-blue-200 text-sm">Curso de Robótica y Programación para Niños y Jóvenes (8 a 13 años)</p>
+                </div>
+
+                <!-- Contacto único WhatsApp -->
+                <div class="flex flex-col sm:flex-row items-center gap-4">
+                    <span class="px-4 py-1.5 rounded-full bg-runaOrange/20 border border-runaOrange text-runaYellow font-bold text-xs uppercase tracking-wide">
+                        ¡Cupos limitados!
+                    </span>
+                    <a href="https://wa.me/573104529921?text=Hola%20RunaTech,%20quisiera%20m%C3%A1s%20informaci%C3%B3n%20sobre%20el%20curso%20de%20rob%C3%B3tica" 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-5 py-3 rounded-xl transition-colors">
+                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                        <span>WhatsApp: 310 452 9921</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="mt-8 pt-8 border-t border-white/10 text-center text-xs text-blue-300">
+                &copy; 2026 RunaTech. Todos los derechos reservados. ¡Que tus hijos no solo usen la tecnología, que la creen!
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= BOTÓN FLOTANTE WHATSAPP ================= -->
+    <a href="https://wa.me/573104529921?text=Hola%20RunaTech,%20quisiera%20m%C3%A1s%20informaci%C3%B3n%20sobre%20el%20curso%20de%20rob%C3%B3tica%20para%20mi%20hijo/a" 
+       target="_blank" 
+       rel="noopener noreferrer"
+       aria-label="Contactar por WhatsApp"
+       class="fixed bottom-6 right-6 z-50 flex items-center gap-3 bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold px-5 py-3.5 rounded-full shadow-2xl shadow-emerald-600/40 transition-all hover:scale-105 group">
+        <i class="fa-brands fa-whatsapp text-2xl"></i>
+        <span class="hidden sm:inline text-sm">¡Escríbenos!</span>
+    </a>
+
+    <!-- ================= JAVASCRIPT INTERACTIVO ================= -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Lógica del Acordeón de Preguntas Frecuentes (FAQ)
+            const faqButtons = document.querySelectorAll('.faq-btn');
+            
+            faqButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const content = button.nextElementSibling;
+                    const icon = button.querySelector('i');
+                    const isExpanded = button.getAttribute('aria-expanded') === 'true';
+
+                    // Cerrar otros acordeones abiertos para mantener limpieza
+                    faqButtons.forEach(otherBtn => {
+                        if (otherBtn !== button) {
+                            otherBtn.setAttribute('aria-expanded', 'false');
+                            otherBtn.nextElementSibling.classList.add('hidden');
+                            otherBtn.querySelector('i').classList.remove('rotate-180');
+                        }
+                    });
+
+                    // Alternar el actual
+                    button.setAttribute('aria-expanded', !isExpanded);
+                    content.classList.toggle('hidden');
+                    icon.classList.toggle('rotate-180');
+                });
+            });
+
+            // 2. Lógica del Formulario rápido hacia WhatsApp (3104529921)
+            const whatsappForm = document.getElementById('whatsappForm');
+            
+            whatsappForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const parentName = document.getElementById('parentName').value.trim();
+                const childName = document.getElementById('childName').value.trim();
+                const childAge = document.getElementById('childAge').value;
+
+                if (!parentName || !childName || !childAge) return;
+
+                const phoneNumber = '573104529921';
+                const message = `¡Hola RunaTech! Soy *${parentName}*. Quisiera reservar un cupo y recibir información sobre el curso de robótica para mi hijo/a *${childName}* (${childAge}).`;
+                
+                const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+                window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+            });
+        });
+    </script>
+</body>
+</html>
